@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Zentrale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm and confident, like a shipped product
+   IDEA a team office: each AI employee has a desk card, a work order and a board
+   PICTURE the live app itself: today page, team wall with drawn avatars, kanban, approvals
+   COLOUR white ground, near-black ink, electric blue accent, pastel team fields
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT sidebar + main on laptop; top scroll nav + single column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--side:light-dark(#f6f6f4,#1a1b1f);--ink:light-dark(#15161a,#eeeef0);--mute:light-dark(#62646c,#a2a4ad);--line:light-dark(#e6e6e3,#2b2d33);--panel:light-dark(#ffffff,#1b1c21);--acc:#2f5bff;--accs:light-dark(#e8eeff,#1d2650);--ok:#14935a;--oks:light-dark(#e3f6ec,#13301f);--warn:#d9480f;--warns:light-dark(#fff0e6,#3a2213)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:800;font-size:18px;padding:0 8px 18px}
+.logo b{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 7px;font-size:13px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:40px}
+nav a small{display:block;color:var(--mute);font-size:13px;font-weight:400;line-height:1.2}
+nav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+nav a.on{background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+nav .sep{font-size:13px;color:var(--mute);padding:14px 10px 4px}
+.dot{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+.badge{margin-left:auto;background:var(--warn);color:#fff;border-radius:99px;font-size:13px;padding:0 7px;font-weight:700}
+main{padding:clamp(20px,3.4vw,44px) max(4vw,16px) 60px;max-width:1240px;width:100%}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:20px;margin:30px 0 12px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.brief{background:var(--accs);border:0;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.brief p{margin:0 0 12px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.blue{background:var(--acc);color:#fff}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .t{font-weight:600}
+.row .d{color:var(--mute);font-size:14px}
+.time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;width:3.4em;flex:none}
+.tag{font-size:13px;border-radius:6px;padding:1px 7px;white-space:nowrap;font-weight:600}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.w{background:var(--warns);color:var(--warn)}.tag.b{background:var(--accs);color:var(--acc)}
+.teams{display:grid;gap:14px}
+.team{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;border-radius:18px;padding:20px 22px;align-items:center}
+.team h3{margin:0 0 4px;font-size:22px}
+.team p{margin:0 0 12px;font-size:15px;color:color-mix(in srgb,#15161a 72%,transparent)}
+.team{color:#15161a}
+.staff{display:flex;flex-wrap:wrap;gap:14px}
+.staff a{display:grid;justify-items:center;text-decoration:none;color:#15161a;width:92px;text-align:center;font-size:14px;line-height:1.2}
+.staff a b{margin-top:6px}
+.staff a span{color:#55575e;font-size:13px}
+.staff a:hover svg{transform:translateY(-3px)}
+.staff svg{transition:transform .2s}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.col{border-radius:16px;padding:14px;min-height:300px}
+.col h4{margin:0 0 2px;font-size:16px}
+.col .d{font-size:13px;color:#55575e;margin:0 0 12px}
+.col{color:#15161a}
+.kc{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.05);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.kc.glow{box-shadow:0 0 0 2px #ff9f43,0 4px 18px rgba(255,159,67,.35)}
+.kc .t{font-weight:600;font-size:14px;line-height:1.3}
+.kc .a{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.kc button{border:1px solid #ddd;background:#fff;color:#15161a;border-radius:8px;font-size:13px;padding:4px 9px;min-height:32px}
+.staffbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.staffbar a{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:3px 12px 3px 3px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;background:var(--panel)}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.q.hot{background:var(--warns);border-color:transparent}
+.q .acts{display:flex;gap:8px;flex-wrap:wrap}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.skill{font-size:15px}
+.skill .path{color:var(--mute);font-size:13px}
+.skill ol{padding:0;margin:10px 0 0;list-style:none;counter-reset:s}
+.skill li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:8px 0}
+.skill li::before{content:counter(s);width:28px;height:28px;border-radius:99px;background:var(--warn);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.term{background:#16171b;color:#e8e8ea;border-radius:14px;padding:16px;min-height:220px;font-size:15px}
+.term .h{color:#ff9f43;font-weight:600;margin-bottom:8px}
+.term div{padding:3px 0}
+.term .ok::before{content:"✓ ";color:#4ade80}
+.term .cur{display:inline-block;width:8px;height:16px;background:#ff9f43;vertical-align:middle;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel);font-size:16px;min-height:90px;resize:vertical}
+input[type=text]{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:16px;min-height:44px;flex:1}
+.note{font-size:13px;color:var(--mute);margin-top:30px}
+.goal{display:flex;gap:10px;align-items:center;padding:6px 0}
+.goal input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.mail details{border-top:1px solid var(--line);padding:10px 0}
+.mail summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+.mail summary::-webkit-details-marker{display:none}
+.draft{background:var(--side);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;white-space:pre-line}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;padding:10px 12px;z-index:5;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:4px 6px 8px}nav{display:flex;overflow-x:auto;gap:4px}nav a{flex:none;white-space:nowrap}nav a small,nav .sep{display:none}.team{grid-template-columns:minmax(0,1fr)}.prof{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brief{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:auto minmax(0,1fr)}.q .acts{grid-column:1/-1}.staff a{width:80px}}
+@media(prefers-reduced-motion:reduce){.staff svg,.toast{transition:none}.term .cur{animation:none}}
+</style>
+<style>
+.kc .busy{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#2f5bff;font-weight:600;margin-top:6px}
+.spin{width:12px;height:12px;border:2px solid #2f5bff;border-right-color:transparent;border-radius:99px;animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.term .tool::before{content:"› ";color:#8ab4ff}
+.term .tool{color:#c9d4ff}
+.term .err{color:#ff8a8a}
+.term .txt{color:#e8e8ea;white-space:pre-wrap}
+.res{white-space:pre-wrap;background:var(--side);border-radius:12px;padding:12px 14px;font-size:15px;max-height:340px;overflow:auto}
+.files a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.files a:first-child{border-top:0}
+.files a span{color:var(--mute);font-size:13px;white-space:nowrap}
+.runs button{all:unset;cursor:pointer;display:block;padding:8px 0;border-top:1px solid var(--line);width:100%}
+.runs button:first-child{border-top:0}
+.st{font-size:13px;font-weight:600}
+.empty{color:var(--mute);padding:8px 0}
+textarea.skilled{min-height:340px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.conn{font-size:13px;color:var(--mute);padding:14px 10px 0}
+.conn.off{color:var(--warn)}
+.qform{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qform input{min-width:200px}
+.bt{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff;white-space:nowrap;display:inline-block}
+select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);color:var(--ink);min-height:44px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.filt button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-weight:600;min-height:36px}.filt button.on{background:var(--ink);color:var(--bg)}
+.q .d2{white-space:pre-wrap;margin-top:6px;font-size:15px;max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><b>KI</b> Zentrale<span style="display:block;width:100%;font-weight:500;font-size:13px;color:var(--mute)">für Musterbuch und Musterweb</span></div>
+  <nav id="nav"></nav>
+  <div class="conn" id="conn">Verbinde …</div>
+</aside>
+<main id="main"><h1>KI-Zentrale wird geladen …</h1></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D={teams:[],staff:[],cards:[],questions:[],done:[],goals:[],runs:[],briefing:null};
+let selRun={};let bf='alle';let bfCache=null,bfAt=0,bfErr='',bfPrefill='',bfJobsKey='';let skillCache={};let filesCache={};let wissenCache=null;
+const $=id=>document.getElementById(id);
+const S=id=>D.staff.find(s=>s.id===id)||{id,name:'?',role:'',bg:'#eee',skin:'#ddd',hair:'#999',hs:0};
+const T=id=>D.teams.find(t=>t.id===id);
+const api=async(u,o={})=>{const r=await fetch(u,{headers:{'Content-Type':'application/json'},...o,body:o.body?JSON.stringify(o.body):undefined});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||r.statusText)}return r.json()};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000)};
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'gerade eben':m<60?`vor ${m} Min`:m<1440?`vor ${Math.round(m/60)} Std`:new Date(ms).toLocaleDateString('de-AT')};
+const SH=['M16 30c0-12 8-19 20-19s20 7 20 19c-4-5-10-8-20-8s-16 3-20 8z','M14 40c-2-18 8-29 22-29s24 11 22 29c-2-10-6-16-10-18-6 3-18 3-24 0-4 2-8 8-10 18z','M15 44c-3-22 7-33 21-33s24 11 21 33l-4-14c-6 1-28 1-34 0z','M18 27c2-9 9-14 18-14s16 5 18 14c-6-3-12-4-18-4s-12 1-18 4z'];
+function av(p,n){n=n||56;const tc=p.team&&T(p.team)?T(p.team).ic:'#2f5bff';return `<svg width="${n}" height="${n}" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="${p.bg}"/><path d="M14 72c2-14 11-20 22-20s20 6 22 20z" fill="${tc}"/><rect x="31" y="44" width="10" height="10" rx="4" fill="${p.skin}"/><ellipse cx="36" cy="33" rx="15" ry="16" fill="${p.skin}"/><path d="${SH[p.hs||0]}" fill="${p.hair}"/><circle cx="30.5" cy="34" r="1.8" fill="#222"/><circle cx="41.5" cy="34" r="1.8" fill="#222"/><path d="M31 41c3 2.5 7 2.5 10 0" stroke="#7a3b2a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`}
+const bt=b=>{const x=(D.brands||[]).find(y=>y.id===b);return x?`<span class="bt" style="background:${x.color}">${esc(x.name)}</span>`:''};
+const brandSel=id=>`<select id="${id}" aria-label="Marke"><option value="">Marke automatisch</option>${(D.brands||[]).map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`;
+const stTag=s=>s==='läuft'?'<span class="tag b">läuft</span>':s==='fertig'?'<span class="tag ok">fertig</span>':`<span class="tag w">${esc(s)}</span>`;
+
+function nav(cur){
+ const ic=(t,c,b)=>`<span class="dot" style="background:${b};color:${c}">${t}</span>`;
+ const busy=D.runs.filter(r=>r.status==='läuft').length;
+ $('nav').innerHTML=
+ `<a href="#heute" class="${cur==='heute'?'on':''}">${ic('☀','#2f5bff','#e8eeff')}<span>Heute<small>mit Clara</small></span></a>`+
+ `<a href="#team" class="${cur==='team'?'on':''}">${ic('◎','#15161a','#ececea')}<span>KI-Teams<small>${busy?busy+' arbeiten gerade':D.staff.length+' Mitarbeiter'}</small></span></a>`+
+ `<div class="sep">Bereiche</div>`+
+ D.teams.map(t=>`<a href="#${t.id}" class="${cur===t.id?'on':''}">${ic(esc(t.name[0]),t.ic,t.bg)}<span>${esc(t.name)}<small>${D.cards.filter(c=>c.team===t.id).length} Aufträge</small></span></a>`).join('')+
+ `<div class="sep">Du</div>`+
+ `<a href="#rueckfragen" class="${cur==='rueckfragen'?'on':''}">${ic('?','#d9480f','#fff0e6')}<span>Rückfragen</span>${D.questions.length?`<span class="badge">${D.questions.length}</span>`:''}</a>`+
+ `<a href="#automatik" class="${cur==='automatik'?'on':''}">${ic('↻','#2f5bff','#e8eeff')}<span>Automatik<small>${(D.schedules||[]).filter(x=>x.on).length} aktiv</small></span></a>`+
+ `<a href="#wissen" class="${cur==='wissen'?'on':''}">${ic('§','#15161a','#ececea')}<span>Wissen<small>Anweisungen und Unterlagen</small></span></a>`;
+}
+
+function today(){
+ const d=new Date(),h=d.getHours();
+ const gr=h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend';
+ const dt=d.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'});
+ const live=D.runs.filter(r=>r.status==='läuft');
+ const recent=D.runs.filter(r=>r.status!=='läuft').slice(0,6);
+ const b=D.briefing;
+ return `<h1>${gr}!</h1><p class="sub">${dt}. ${D.questions.length?`${D.questions.length} Rückfragen warten auf dich.`:'Keine offenen Rückfragen.'}</p>
+ <div class="card brief">${av(S('clara'),52)}<div>${b?`<p style="white-space:pre-wrap">${esc(b.text)}</p><p style="font-size:13px;color:var(--mute)">Briefing ${ago(b.at)}</p>`:`<p><b>Clara:</b> Ich habe noch kein Briefing für dich. Gib mir Stichworte zu deinem Tag, oder klick einfach auf „Briefing erstellen“.</p>`}
+ <form id="bf" style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="bin" placeholder="Optional: Stichworte für heute"><button class="btn blue" ${S('clara').busy?'disabled':''}>${S('clara').busy?'Clara arbeitet …':'Briefing erstellen'}</button></form></div></div>
+ <div class="grid g2" style="margin-top:16px">
+ <div class="card"><h2 style="margin-top:0">Gerade in Arbeit</h2>${live.length?live.map(r=>`<a class="row" style="text-decoration:none;color:inherit" href="#m-${r.who}">${av(S(r.who),32)}<div><div class="t">${esc(S(r.who).name)}: ${esc(r.task.slice(0,90))}</div><div class="d"><span class="spin"></span> ${esc((r.log[r.log.length-1]||{t:'startet …'}).t.slice(0,80))}</div></div></a>`).join(''):'<div class="empty">Niemand arbeitet gerade. Gib unter KI-Teams einen Auftrag.</div>'}
+ <h2>Zuletzt erledigt</h2>${recent.length?recent.map(r=>`<a class="row" style="text-decoration:none;color:inherit" href="#m-${r.who}" data-run="${r.id}">${av(S(r.who),32)}<div><div class="t">${esc(r.task.slice(0,90))}</div><div class="d">${esc(S(r.who).name)} · ${ago(r.ended||r.started)} · ${stTag(r.status)}</div></div></a>`).join(''):'<div class="empty">Noch nichts.</div>'}</div>
+ <div class="card"><h2 style="margin-top:0">Deine Ziele</h2>${D.goals.length?D.goals.map((g,i)=>`<label class="goal"><input type="checkbox" data-goal="${i}" ${g.ok?'checked':''}><span style="${g.ok?'text-decoration:line-through;color:var(--mute)':''}">${esc(g.t)}</span></label>`).join(''):'<div class="empty">Noch keine Ziele festgelegt.</div>'}
+ <form id="gf" style="display:flex;gap:8px;margin-top:8px"><input type="text" id="gin" placeholder="Neues Ziel"><button class="btn ghost">Hinzufügen</button></form>
+ <h2>Rückfragen</h2>${D.questions.slice(0,3).map(q=>`<a class="row" style="text-decoration:none;color:inherit" href="#rueckfragen">${av(S(q.who),32)}<div><div class="t">${esc(q.t)}</div><div class="d">${esc(S(q.who).name)}</div></div></a>`).join('')||'<div class="empty">Alles erledigt.</div>'}</div></div>`;
+}
+function team(){
+ return `<h1>Du entscheidest. Dein Team erledigt.</h1><p class="sub">Ein Team für Musterbuch und Musterweb. Jeder KI-Mitarbeiter hat eine Rolle und eine Arbeitsanweisung (SKILL.md). Klick auf eine Person, um ihr einen Auftrag zu geben. Im Hintergrund arbeitet Claude Code.</p>
+ <section class="team" style="background:#e8eeff;margin-bottom:14px"><div><h3>Assistenz</h3><p>Clara bereitet deinen Tag vor.</p></div><div class="staff">${D.staff.filter(s=>!s.team).map(staffLink).join('')}</div></section>
+ <div class="teams">${D.teams.map(t=>`<section class="team" style="background:${t.bg}"><div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;background:#15161a;color:#fff" href="#${t.id}">Zum Board →</a></div>
+ <div class="staff">${D.staff.filter(s=>s.team===t.id).map(staffLink).join('')}</div></section>`).join('')}</div>`;
+}
+const staffLink=s=>`<a href="#m-${s.id}">${av(s,64)}<b>${esc(s.name)}</b><span>${s.busy?'<span class="spin"></span> arbeitet':esc(s.role)}</span></a>`;
+function board(t){
+ const tc=D.cards.filter(c=>c.team===t.id&&(bf==='alle'||c.brand===bf));const ml=D.mail||{};
+ return `<h1>${esc(t.name)}</h1><p class="sub">${esc(t.desc)} Leuchtet eine Karte, ist sie bereit für dich.</p>
+ ${t.id==='finanzen'?`<div class="card" style="margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1"><div class="t" style="font-weight:700">Rechnungs-Postfach ${ml.on?esc(ml.boxes.join(', ')):''}</div><div class="d" style="color:${ml.error?'var(--warn)':'var(--mute)'};font-size:14px">${!ml.on?'Noch nicht eingerichtet.':ml.error?'Fehler: '+esc(ml.error):ml.last?'Zuletzt geprüft '+ago(ml.last)+' · '+ml.found+' Rechnungen gefunden':'Wird gleich zum ersten Mal geprüft.'}${ml.on&&!ml.fakturio?' · Fakturio-Zugang fehlt noch':''}</div></div>${ml.on?'<button class="btn ghost" data-mailcheck="1">Jetzt prüfen</button>':''}</div>`:''}
+ <div class="staffbar">${D.staff.filter(s=>s.team===t.id).map(s=>`<a href="#m-${s.id}">${av(s,30)}${esc(s.name)} · ${esc(s.role)}</a>`).join('')}</div>
+ <form id="cf" data-team="${t.id}" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input type="text" id="cin" placeholder="Neue Karte (Idee, Aufgabe) in Spalte 1">${brandSel('cbr')}<button class="btn ghost">Anlegen</button></form>
+ <div class="filt">${[['alle','Alle Marken'],...(D.brands||[]).map(b=>[b.id,b.name])].map(([k,n])=>`<button data-bf="${k}" class="${bf===k?'on':''}">${esc(n)}</button>`).join('')}</div>
+ <div class="board">${t.cols.map((c,i)=>`<div class="col" style="background:${t.bg}"><h4>${i+1}. ${esc(c[0])} <span style="color:#55575e;font-weight:500">${tc.filter(k=>k.col===i).length}</span></h4><p class="d">${esc(c[1])}</p>
+ ${tc.filter(k=>k.col===i).map(k=>{const w=k.who?S(k.who):null;return `<div class="kc ${k.glow?'glow':''}">${w?av(w,30):'<span></span>'}<div><div class="t">${esc(k.t)}</div>${k.brand?`<div style="margin-top:4px">${bt(k.brand)}</div>`:''}${k.busy?'<span class="busy"><span class="spin"></span> arbeitet</span>':k.glow?'<span class="tag w" style="display:inline-block;margin-top:6px">Bereit für dich</span>':''}
+ <div class="a">${k.run&&w?`<a href="#m-${w.id}" data-run="${k.run}" style="font-size:13px;color:#2f5bff">Ansehen</a>`:''}${i>0?`<button data-back="${k.id}">←</button>`:''}${i<t.cols.length-1?`<button data-mv="${k.id}">Weiter →</button>`:`<button data-done="${k.id}">Abschließen ✓</button>`}${!k.who&&i===0?D.staff.filter(s=>s.team===t.id).slice(0,3).map(s=>`<button data-give="${s.id}" data-t="${esc(k.t)}" data-card="${k.id}" data-brand="${k.brand||''}">An ${esc(s.name)}</button>`).join(''):''}</div></div></div>`}).join('')}</div>`).join('')}</div>`;
+}
+function rf(){
+ return `<h1>Offene Rückfragen</h1><p class="sub">Hier landet alles, wofür dein Team dich braucht: fertige Ergebnisse zum Freigeben und echte Fragen. Antwortest du mit Text, arbeitet der Mitarbeiter mit deiner Antwort weiter.</p>
+ <h2>Wartet auf dich (${D.questions.length})</h2><div class="grid">${D.questions.length?D.questions.map(q=>{const s=S(q.who);return `<div class="card q ${q.kind==='frage'?'hot':''}">${av(s,44)}<div><div class="t" style="font-weight:700">${esc(q.t)}</div><div style="font-size:14px;color:var(--mute)">${esc(s.name)} · ${esc(s.role)} · ${q.kind==='frage'?'Frage':q.kind==='mail'?'Mail-Entwurf':q.kind==='post'?'Postbrief':q.kind==='fehler'?'Problem':'Ergebnis'}</div>${q.d?`<div class="d2">${esc(q.d)}</div>`:''}${q.inv?`<table style="margin-top:8px;font-size:15px;border-collapse:collapse">${[['Datum','datum'],['Lieferant','lieferant'],['Beschreibung','beschreibung'],['Rechnungsnr.','rechnungsnummer'],['Betrag brutto','betrag_brutto'],['Kategorie','kategorie'],['Marke','marke']].map(([l,k])=>`<tr><td style="color:var(--mute);padding:2px 12px 2px 0">${l}</td><td style="font-weight:600">${esc(k==='betrag_brutto'?Number(q.inv[k]||0).toLocaleString('de-AT',{style:'currency',currency:'EUR'}):q.inv[k]||'–')}</td></tr>`).join('')}</table>${q.inv.datei?`<a href="/datei/arbeit/${encodeURIComponent('theo/'+q.inv.datei)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px">Rechnung ansehen</a>`:''}`:''}${q.kind==='mail'?mailBox(q):''}${q.kind==='post'?`<div class="d2" style="white-space:pre-wrap;max-height:260px;overflow:auto">${esc(q.draft.text)}</div><a href="/datei/arbeit/${encodeURIComponent(q.draft.rel)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px">Brief öffnen zum Ausdrucken</a>`:''}
+ ${q.kind==='mail'?'':`<form class="qform" data-q="${q.id}"><input type="text" placeholder="${q.kind==='frage'?'Deine Antwort':q.inv?'Korrektur, z. B. Kategorie Software':'Optional: Änderungswunsch'}" name="a"><button class="btn ghost">Antworten</button></form>`}</div>
+ <div class="acts">${q.kind==='mail'?`<button class="btn blue" data-send="${q.id}" ${D.send&&D.send.on?'':'disabled title="Mailversand nicht eingerichtet"'}>Senden</button><button class="btn ghost" data-no="${q.id}">Nicht senden</button>`:q.kind==='post'?`<button class="btn" data-yes="${q.id}">Erledigt</button><button class="btn ghost" data-no="${q.id}">Verwerfen</button>`:q.inv?`<button class="btn blue" data-yes="${q.id}">In Fakturio anlegen</button><button class="btn ghost" data-no="${q.id}">Nicht anlegen</button>`:q.bf?`<a class="btn blue" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(D.bfPublic||'#m-bruno')}" target="_blank" rel="noopener">In Brandforge öffnen</a><button class="btn ghost" data-yes="${q.id}">Erledigt</button>`:`<button class="btn" data-yes="${q.id}">${q.kind==='frage'?'Ja':'Freigeben'}</button><button class="btn ghost" data-no="${q.id}">Nein</button>`}<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#m-${s.id}" ${q.run?`data-run="${q.run}"`:''}>Details</a></div></div>`}).join(''):'<div class="card">Alles erledigt. Dein Team wartet auf neue Aufträge.</div>'}</div>
+ <h2>Verlauf</h2><div class="card">${D.done.length?D.done.map(d=>`<div class="row">${av(S(d.who),32)}<div><div class="t">${esc(d.t)}</div><div class="d">${esc(d.d)}${d.at?' · '+ago(d.at):''}</div></div></div>`).join(''):'<div class="empty">Noch nichts.</div>'}</div>`;
+}
+const DAYS=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function auto(){
+ const sc=(D.schedules||[]).slice().sort((a,b)=>a.time.localeCompare(b.time));
+ const ar=D.runs.filter(r=>r.auto).slice(0,8);
+ return `<h1>Automatik</h1><p class="sub">Diese Aufträge laufen von selbst, solange die KI-Zentrale läuft. Ergebnisse landen unter Rückfragen. Nichts geht ohne deine Freigabe nach außen.</p>
+ <div class="card">${sc.length?sc.map(x=>{const s=S(x.who);return `<div class="row" style="align-items:center">${av(s,40)}<div style="flex:1"><div class="t"><span class="time" style="display:inline;width:auto">${esc(x.time)}</span> · ${esc(s.name)} ${bt(x.brand)}</div><div class="d">${x.bf?`Brandforge · ${esc(x.bf.count)} Ideen · ${esc(x.bf.platform)} · `:''}${x.days.length===7?'täglich':x.days.map(d=>DAYS[d]).join(', ')}${x.last?' · zuletzt '+esc(x.last):''}</div><div style="font-size:14px;margin-top:2px">${esc(x.task)}</div></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn ${x.on?'':'ghost'}" data-stog="${x.id}">${x.on?'An':'Aus'}</button><button class="btn ghost" data-snow="${x.id}">Jetzt starten</button><button class="btn ghost" data-sdel="${x.id}" aria-label="Löschen">✕</button></div></div>`}).join(''):'<div class="empty">Noch keine Automatik.</div>'}</div>
+ <h2>Neue Automatik</h2><form id="sf" class="card" style="display:grid;gap:10px">
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="time" id="stime" value="07:00" style="font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel);color:var(--ink);min-height:44px"><select id="swho">${D.staff.map(s=>`<option value="${s.id}">${esc(s.name)} · ${esc(s.role)}</option>`).join('')}</select>${brandSel('sbr')}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">${[1,2,3,4,5,6,0].map(d=>`<label style="display:flex;gap:4px;align-items:center"><input type="checkbox" name="sd" value="${d}" ${d>0&&d<6?'checked':''}>${DAYS[d]}</label>`).join('')}</div>
+ <div id="sbf" style="display:none;gap:8px;flex-wrap:wrap"><select id="sbfcount" aria-label="Anzahl Ideen">${[4,6,8,10].map(n=>`<option ${n===6?'selected':''}>${n}</option>`).join('')}</select><select id="sbfplat" aria-label="Plattform">${['instagram','facebook','linkedin','tiktok'].map(p=>`<option>${p}</option>`).join('')}</select><span class="d" style="align-self:center;color:var(--mute);font-size:14px">Bei Bruno: Marke wählen, Text unten ist der Anlass.</span></div>
+ <textarea id="stask" placeholder="Was soll jedes Mal erledigt werden?"></textarea><div><button class="btn blue">Automatik anlegen</button></div></form>
+ <h2>Zuletzt automatisch erledigt</h2><div class="card">${ar.length?ar.map(r=>`<a class="row" style="text-decoration:none;color:inherit" href="#m-${r.who}" data-run="${r.id}">${av(S(r.who),32)}<div><div class="t">${bt(r.brand)} ${esc(r.task.slice(0,90))}</div><div class="d">${esc(S(r.who).name)} · ${ago(r.started)} · ${stTag(r.status)}</div></div></a>`).join(''):'<div class="empty">Noch nichts. Die erste Runde läuft am nächsten Werktag.</div>'}</div>`;
+}
+function wissen(){
+ if(!wissenCache)api('/api/wissen').then(f=>{wissenCache=f;render()}).catch(()=>{});
+ return `<h1>Wissen</h1><p class="sub">Die Arbeitsanweisungen deiner Mitarbeiter liegen als SKILL.md im Ordner <b>skills/</b>, dein Firmenwissen im Ordner <b>wissen/</b> (gemeinsam, dazu je ein Unterordner für Musterbuch und Musterweb). Beides lesen die Mitarbeiter bei jedem Auftrag.</p>
+ <div class="grid g2">${D.staff.map(s=>`<a class="card" href="#m-${s.id}" style="display:flex;gap:12px;text-decoration:none;color:var(--ink)">${av(s,40)}<div><div style="font-weight:700">${esc(s.name)} · ${esc(s.role)}</div><div style="color:var(--mute);font-size:14px">skills/${esc(s.skill)}</div></div></a>`).join('')}</div>
+ <h2>Firmenwissen</h2><div class="card files">${wissenCache?(wissenCache.length?wissenCache.map(f=>`<a href="/datei/wissen/${encodeURIComponent(f.name)}" target="_blank" rel="noopener">${esc(f.name)}<span>${ago(f.mtime)}</span></a>`).join(''):'<div class="empty">Der Ordner wissen/ ist leer.</div>'):'<div class="empty">Lade …</div>'}</div>
+ <p class="note">Neue Unterlagen legst du einfach als Datei in den Ordner wissen/ (z. B. wissen/musterweb/Referenzen.md).</p>`;
+}
+function bfLoad(){const k=JSON.stringify((D.bfJobs||[]).map(j=>j.status));if(Date.now()-bfAt<20000&&k===bfJobsKey)return;bfAt=Date.now();bfJobsKey=k;api('/api/bf/overview').then(x=>{bfCache=x;bfErr='';render()}).catch(e=>{bfErr=e.message;render()})}
+const bfImg=u=>u?'/bf'+u:'';
+function bruno(s){
+ if(!D.bf)return `<h1>${esc(s.name)}</h1><div class="card">Brandforge ist an diesem Rechner nicht verbunden. Am Server ist es eingerichtet.</div>`;
+ bfLoad();const o=bfCache;const jobs=D.bfJobs||[];
+ const pub=o&&o.public?o.public:'';
+ return `<p style="margin:0 0 10px"><a href="#content" style="color:var(--mute)">← Content & Social</a></p>
+ <div style="display:flex;gap:16px;align-items:center;margin-bottom:20px">${av(s,84)}<div><h1>${esc(s.name)}</h1><p class="sub" style="margin:0">${esc(s.role)} · steuert Brandforge, veröffentlicht wird nur über Postiz nach deiner Freigabe${pub?` · <a href="${esc(pub)}" target="_blank" rel="noopener">Brandforge öffnen</a>`:''}</p></div></div>
+ ${bfErr?`<div class="card" style="color:var(--warn);margin-bottom:16px">Brandforge antwortet nicht: ${esc(bfErr)}</div>`:''}
+ <div class="prof"><div>
+ <form id="bff" class="card" style="display:grid;gap:10px"><h2 style="margin:0">Neue Post-Ideen</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="bfslug" aria-label="Marke">${o?o.brands.map(b=>`<option value="${esc(b.slug)}">${esc(b.name)}</option>`).join(''):'<option>Lade …</option>'}</select>
+ <select id="bfcount" aria-label="Anzahl">${[4,6,8,10,15].map(n=>`<option ${n===8?'selected':''}>${n}</option>`).join('')}</select>
+ <select id="bfplat" aria-label="Plattform">${(o?o.platforms:['instagram']).map(p=>`<option>${esc(p)}</option>`).join('')}</select></div>
+ <input type="text" id="bfocc" placeholder="Anlass oder Thema (optional), z. B. Weihnachtsgutscheine" value="${esc(bfPrefill)}">
+ <div><button class="btn blue">Ideen erzeugen</button></div>
+ <div class="d" style="font-size:13px;color:var(--mute)">Brandforge schreibt die Ideen und rendert Vorschauen. Danach meldet sich Bruno unter Rückfragen.</div></form>
+ <h2>Aufträge an Brandforge</h2><div class="card">${jobs.length?jobs.map(j=>`<div class="row"><div style="flex:1"><div class="t">${esc(j.count)} Ideen · ${esc(j.slug)} · ${esc(j.platform)} ${j.auto?'<span class="tag b">Automatik</span>':''}</div><div class="d">${j.status==='running'||j.status==='queued'?'<span class="spin"></span> ':''}${esc(j.status==='queued'?'wartet':j.status==='running'?(j.last||'läuft'):j.status==='done'?'fertig':'Fehler: '+(j.last||''))} · ${ago(j.started)}${j.occasion?' · '+esc(j.occasion):''}</div></div></div>`).join(''):'<div class="empty">Noch keine.</div>'}</div>
+ </div><div>
+ ${o?o.brands.map(b=>`<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:12px;align-items:center">${b.logo?`<img src="${esc(bfImg(b.logo))}" alt="" style="width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fff">`:''}<div style="flex:1"><div style="font-weight:700">${esc(b.name)}</div><div style="display:flex;gap:4px;margin-top:4px">${(b.colors||[]).map(c=>`<span style="width:16px;height:16px;border-radius:4px;background:${/^#[0-9a-f]{3,8}$/i.test(c)?c:'#ccc'};border:1px solid var(--line)"></span>`).join('')}</div></div>${b.automation?`<span class="tag ok">Brandforge-Automatik: ${esc(b.automation.nextRun||'aktiv')}</span>`:''}</div>
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px">${(b.batches||[]).map(x=>`<a href="${esc(pub||'#')}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);font-size:12px">${x.thumb?`<img src="${esc(bfImg(x.thumb))}" alt="" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--side)">`:'<div style="aspect-ratio:4/5;border-radius:8px;background:var(--side)"></div>'}<div>${esc(x.count)} Ideen · ${esc(x.kept)} behalten</div></a>`).join('')||'<div class="empty" style="grid-column:1/-1">Noch keine Ideen.</div>'}</div></div>`).join(''):'<div class="card empty">Lade Marken aus Brandforge …</div>'}
+ </div></div>`;
+}
+function prof(s){
+ if(s.bf)return bruno(s);
+ const t=s.team?T(s.team):null;
+ const runs=D.runs.filter(r=>r.who===s.id);
+ const r=runs.find(x=>x.id===selRun[s.id])||runs[0];
+ if(!skillCache[s.id])api('/api/skill/'+s.id).then(x=>{skillCache[s.id]=x;render()}).catch(()=>{});
+ api('/api/files/'+s.id).then(f=>{const k=JSON.stringify(f);if(filesCache[s.id]!==k){filesCache[s.id]=k;render()}}).catch(()=>{});
+ const files=filesCache[s.id]?JSON.parse(filesCache[s.id]):[];
+ const sk=skillCache[s.id];
+ return `<p style="margin:0 0 10px"><a href="#${t?t.id:'team'}" style="color:var(--mute)">← ${t?esc(t.name):'KI-Teams'}</a></p>
+ <div style="display:flex;gap:16px;align-items:center;margin-bottom:20px">${av(s,84)}<div><h1>${esc(s.name)}</h1><p class="sub" style="margin:0">${esc(s.role)}${t?' · '+esc(t.name):''} · arbeitet mit ${esc(s.tools.join(', '))}</p></div></div>
+ <div class="prof"><div>
+ <form id="af" data-who="${s.id}"><label for="ain" style="font-weight:700;display:block;margin-bottom:6px">Auftrag an ${esc(s.name)}</label><textarea id="ain" placeholder="Beschreib, was ${esc(s.name)} erledigen soll."></textarea><div style="display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap">${brandSel('abr')}<button class="btn blue">Auftrag geben</button></div></form>
+ <div class="card"><h2 style="margin-top:0">Ergebnisse im Ordner</h2><div class="files">${files.length?files.slice(0,15).map(f=>`<a href="/datei/arbeit/${encodeURIComponent(s.id+'/'+f.name)}" target="_blank" rel="noopener">${esc(f.name)}<span>${ago(f.mtime)}</span></a>`).join(''):'<div class="empty">Noch keine Dateien.</div>'}</div></div>
+ <div class="card" style="margin-top:16px"><h2 style="margin-top:0">Arbeitsanweisung</h2>${sk?`<div style="font-size:13px;color:var(--mute)">skills/${esc(sk.path)}</div><textarea class="skilled" id="skt">${esc(sk.text)}</textarea><button class="btn ghost" data-saveskill="${s.id}" style="margin-top:8px">Speichern</button>`:'<div class="empty">Lade …</div>'}</div>
+ </div><div>
+ <div class="term">${r?`${r.brand?`<div style="margin-bottom:6px">${bt(r.brand)}</div>`:''}<div class="h">✳ ${r.status==='läuft'?'Claude Code arbeitet …':'Claude Code: '+esc(r.status)} · ${esc(r.task.slice(0,120))}</div>${r.log.map(l=>`<div class="${l.k==='tool'?'tool':l.k==='err'?'err':'txt'}">${esc(l.t)}</div>`).join('')}${r.status==='läuft'?'<span class="cur"></span>':''}`:'<div class="h">✳ Claude Code wartet auf einen Auftrag</div><span class="cur"></span>'}</div>
+ ${r&&r.status==='läuft'?`<button class="btn ghost" data-stop="${r.id}" style="margin-top:8px">Abbrechen</button>`:''}
+ ${r&&r.result&&r.status!=='läuft'?`<h2>Ergebnis</h2><div class="res">${esc(r.result)}</div>${s.team==='content'&&D.bf?`<button class="btn ghost" style="margin-top:8px" data-tobf="${r.id}">Als Anlass an Brandforge</button>`:''}`:''}
+ ${runs.length>1?`<h2>Frühere Aufträge</h2><div class="card runs">${runs.slice(0,12).map(x=>`<button data-pick="${x.id}" data-who="${s.id}"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:${x===r?700:500}">${bt(x.brand)} ${esc(x.task.slice(0,70))}</span>${stTag(x.status)}</div><div style="font-size:13px;color:var(--mute)">${ago(x.started)}</div></button>`).join('')}</div>`:''}
+ </div></div>`;
+}
+let lastHash='';
+function render(){
+ const h=(location.hash||'#heute').slice(1);
+ const t=T(h);const m=h.startsWith('m-')?D.staff.find(s=>s.id===h.slice(2)):null;
+ nav(m?(m.team||'team'):h);
+ const ae=document.activeElement;const keep=ae&&ae.id?{id:ae.id,v:ae.value,s:ae.selectionStart,e:ae.selectionEnd}:null;
+ const forms={};document.querySelectorAll('main input,main textarea,main select').forEach(i=>{if(i.id)forms[i.id]=i.value});
+ $('main').innerHTML=h==='team'?team():t?board(t):h==='rueckfragen'?rf():h==='wissen'?wissen():h==='automatik'?auto():m?prof(m):today();
+ if(lastHash===h){for(const k in forms){const el=$(k);if(el&&el.tagName==='SELECT'&&![...el.options].some(o=>o.value===forms[k]))continue;if(el&&k!=='skt')el.value=forms[k];if(el&&k==='skt'&&forms[k]!==undefined)el.value=forms[k]}if(keep&&$(keep.id)){const el=$(keep.id);el.focus();try{el.setSelectionRange(keep.s,keep.e)}catch(e){}}}
+ else window.scrollTo(0,0);
+ lastHash=h;
+ const term=document.querySelector('.term');if(term)term.scrollTop=term.scrollHeight;
+}
+let pend=null;
+async function load(){try{D=await api('/api/state');$('conn').textContent='Verbunden mit deinem Rechner';$('conn').className='conn';render()}catch(e){$('conn').textContent='Keine Verbindung zum Server';$('conn').className='conn off'}}
+const qEdit={};
+function mailBox(q){const e=qEdit[q.id]||{};const v=k=>esc(e[k]!=null?e[k]:q.draft[k]);
+ return `<div class="mailbox" data-mq="${q.id}" style="margin-top:10px;display:grid;gap:6px">
+ <div style="font-size:14px;color:var(--mute)">Von: ${esc((D.send&&D.send.name)||'')} &lt;${esc((D.send&&D.send.from)||'nicht eingerichtet')}&gt;</div>
+ <label style="font-size:14px;color:var(--mute)">An <input data-f="to" value="${v('to')}" style="width:100%"></label>
+ <label style="font-size:14px;color:var(--mute)">Betreff <input data-f="subject" value="${v('subject')}" style="width:100%"></label>
+ <textarea data-f="text" rows="12" style="width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px">${v('text')}</textarea></div>`}
+document.addEventListener('input',e=>{const m=e.target.closest('[data-mq]');if(m&&e.target.dataset.f){(qEdit[m.dataset.mq]=qEdit[m.dataset.mq]||{})[e.target.dataset.f]=e.target.value}});
+function connect(){const es=new EventSource('/api/events');es.onmessage=()=>{clearTimeout(pend);pend=setTimeout(load,120)};es.onerror=()=>{$('conn').textContent='Verbindung unterbrochen, verbinde neu …';$('conn').className='conn off'}}
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-run]');if(a&&a.tagName==='A'){const w=a.getAttribute('href').slice(3);selRun[w]=+a.dataset.run}
+ const b=e.target.closest('button');if(!b)return;
+ try{
+ if(b.dataset.mv){await api(`/api/cards/${b.dataset.mv}/move`,{method:'POST'})}
+ else if(b.dataset.back){await api(`/api/cards/${b.dataset.back}/back`,{method:'POST'})}
+ else if(b.dataset.done){await api(`/api/cards/${b.dataset.done}/done`,{method:'POST'});toast('Abgeschlossen')}
+ else if(b.dataset.yes){b.disabled=true;await api('/api/questions/'+b.dataset.yes,{method:'POST',body:{answer:'yes'}}).finally(()=>{b.disabled=false});toast('Erledigt')}
+ else if(b.dataset.send){const id=b.dataset.send,box=document.querySelector(`[data-mq="${id}"]`),g=k=>box.querySelector(`[data-f="${k}"]`).value;const to=g('to');if(!confirm('Diese Mail jetzt wirklich an '+to+' senden?'))return;b.disabled=true;try{await api('/api/questions/'+id,{method:'POST',body:{answer:'send',to,subject:g('subject'),text:g('text')}});delete qEdit[id];toast('Mail gesendet')}finally{b.disabled=false}}
+ else if(b.dataset.no){await api('/api/questions/'+b.dataset.no,{method:'POST',body:{answer:'no'}});toast('Abgelehnt')}
+ else if(b.dataset.stop){await api(`/api/runs/${b.dataset.stop}/stop`,{method:'POST'});toast('Abgebrochen')}
+ else if(b.dataset.stog){await api('/api/schedules',{method:'POST',body:{toggle:b.dataset.stog}})}
+ else if(b.dataset.snow){await api('/api/schedules',{method:'POST',body:{runNow:b.dataset.snow}});toast('Gestartet')}
+ else if(b.dataset.sdel){await api('/api/schedules',{method:'POST',body:{remove:b.dataset.sdel}});toast('Gelöscht')}
+ else if(b.dataset.tobf){const r=D.runs.find(x=>x.id==b.dataset.tobf);bfPrefill=(r?r.task:'').slice(0,200);location.hash='#m-bruno'}
+ else if(b.dataset.mailcheck){await api('/api/mail/check',{method:'POST'});toast('Theo schaut ins Postfach')}
+ else if(b.dataset.bf){bf=b.dataset.bf;render()}
+ else if(b.dataset.pick){selRun[b.dataset.who]=+b.dataset.pick;render()}
+ else if(b.dataset.give){await api(`/api/cards/${b.dataset.card}/done`,{method:'POST'});await api('/api/run',{method:'POST',body:{who:b.dataset.give,task:b.dataset.t,brand:b.dataset.brand||null}});toast(S(b.dataset.give).name+' legt los')}
+ else if(b.dataset.saveskill){await api('/api/skill/'+b.dataset.saveskill,{method:'PUT',body:{text:$('skt').value}});skillCache[b.dataset.saveskill]=null;toast('Arbeitsanweisung gespeichert')}
+ }catch(err){toast('Fehler: '+err.message)}
+});
+document.addEventListener('change',async e=>{if(e.target.id==='swho'){const el=$('sbf');if(el)el.style.display=(S(e.target.value)||{}).bf?'flex':'none'}
+ if(e.target.dataset.goal!==undefined)await api('/api/goals',{method:'POST',body:{toggle:+e.target.dataset.goal}})});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+ try{
+ if(f.id==='gf'){const v=$('gin').value.trim();if(v){$('gin').value='';await api('/api/goals',{method:'POST',body:{add:v}})}}
+ if(f.id==='bf'){const v=$('bin').value.trim();$('bin').value='';await api('/api/run',{method:'POST',body:{who:'clara',task:'Briefing für heute erstellen.'+(v?' Stichworte vom Chef: '+v:'')}});toast('Clara schreibt dein Briefing')}
+ if(f.id==='cf'){const v=$('cin').value.trim();if(v){$('cin').value='';await api('/api/cards',{method:'POST',body:{team:f.dataset.team,t:v,brand:$('cbr').value||null}})}}
+ if(f.id==='af'){const v=$('ain').value.trim();if(!v){$('ain').focus();return}$('ain').value='';const r=await api('/api/run',{method:'POST',body:{who:f.dataset.who,task:v,brand:$('abr').value||null}});selRun[f.dataset.who]=r.id;toast(S(f.dataset.who).name+' legt los')}
+ if(f.id==='bff'){await api('/api/bf/ideas',{method:'POST',body:{slug:$('bfslug').value,count:+$('bfcount').value,platform:$('bfplat').value,occasion:$('bfocc').value.trim()}});bfPrefill='';$('bfocc').value='';bfAt=0;toast('Brandforge legt los')}
+ if(f.id==='sf'){const v=$('stask').value.trim();const isB=(S($('swho').value)||{}).bf;const br=(D.brands||[]).find(x=>x.id===$('sbr').value);if(isB&&!br){toast('Bitte Marke wählen');return}if(!v&&!isB){$('stask').focus();return}await api('/api/schedules',{method:'POST',body:{time:$('stime').value,who:$('swho').value,brand:$('sbr').value||null,task:v,bf:isB?{slug:br.bf,count:+$('sbfcount').value,platform:$('sbfplat').value}:null,days:[...f.querySelectorAll('[name=sd]:checked')].map(x=>+x.value)}});$('stask').value='';toast('Automatik angelegt')}
+ if(f.dataset.q){const v=f.a.value.trim();if(!v)return;await api('/api/questions/'+f.dataset.q,{method:'POST',body:{text:v}});toast('Antwort geschickt, es geht weiter')}
+ }catch(err){toast('Fehler: '+err.message)}
+});
+window.addEventListener('hashchange',render);
+load();connect();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules
+data/db.json
+arbeit/*
+.env
+zentrale.log
+.git

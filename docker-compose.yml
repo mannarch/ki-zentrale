@@ -1,0 +1,26 @@
+services:
+  zentrale:
+    build: .
+    container_name: ki-zentrale
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - TZ=Europe/Vienna
+      - HOST=0.0.0.0
+      - PORT=4321
+      # Optional: weitere Ordner, die die Mitarbeiter lesen dürfen (z. B. bestehende Lead-Listen)
+      # - EXTRA_DIRS=/app/leads
+      # Optional: Brandforge-Anbindung (siehe README)
+      # - BRANDFORGE_URL=http://brandforge:3000
+      # - BRANDFORGE_PUBLIC=https://brandforge.example.com
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - ./data:/app/data
+      - ./arbeit:/app/arbeit
+      - ./wissen:/app/wissen
+      - ./skills:/app/skills
+      # - ./leads:/app/leads
+      - claude-home:/home/zentrale/.claude
+volumes:
+  claude-home:

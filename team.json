@@ -1,0 +1,302 @@
+{
+ "brands": [
+  {
+   "id": "musterbuch",
+   "name": "Musterbuch",
+   "color": "#7c3aed",
+   "bf": "musterbuch.example",
+   "desc": "Online-Terminbuchung für Salons, musterbuch.example, per du"
+  },
+  {
+   "id": "musterweb",
+   "name": "Musterweb",
+   "color": "#0e7490",
+   "bf": "musterweb.example",
+   "desc": "Websites, IT, KI & Automatisierung für kleine Betriebe in der Region, musterweb.example, per Sie"
+  }
+ ],
+ "teams": [
+  {
+   "id": "akquise",
+   "name": "Akquise",
+   "bg": "#ffe9d6",
+   "ic": "#f08c3a",
+   "desc": "Neue Kunden für Musterbuch (Salons) und Musterweb (Websites, KI, IT): Leads finden, anschreiben, Angebote bauen.",
+   "cols": [
+    [
+     "Leads",
+     "Ideen und Firmen für später."
+    ],
+    [
+     "In Arbeit",
+     "Ein Mitarbeiter arbeitet daran."
+    ],
+    [
+     "Prüfen",
+     "Bereit für deine Freigabe."
+    ],
+    [
+     "Erledigt",
+     "Freigegeben und abgeschlossen."
+    ]
+   ]
+  },
+  {
+   "id": "projekte",
+   "name": "Kundenprojekte",
+   "bg": "#e3e9ff",
+   "ic": "#2f5bff",
+   "desc": "Musterweb-Websites und Automationen planen und prüfen, Musterbuch-Salons einrichten und betreuen.",
+   "cols": [
+    [
+     "Anfragen",
+     "Neue Aufträge."
+    ],
+    [
+     "In Arbeit",
+     "Max, Ida oder Sara arbeiten daran."
+    ],
+    [
+     "Prüfen",
+     "Bereit für deine Freigabe."
+    ],
+    [
+     "Übergabe",
+     "Fertig für den Kunden."
+    ]
+   ]
+  },
+  {
+   "id": "content",
+   "name": "Content & Social",
+   "bg": "#ffe3ee",
+   "ic": "#e64980",
+   "desc": "Ideen, Skripte und Posts für musterbuch.example und musterweb.example, ohne dass du alles selbst machst.",
+   "cols": [
+    [
+     "Ideen",
+     "Themen für später."
+    ],
+    [
+     "In Arbeit",
+     "Lea, Mia oder Sophie schreiben."
+    ],
+    [
+     "Prüfen",
+     "Bereit für deine Freigabe."
+    ],
+    [
+     "Geplant",
+     "Freigegeben, bereit zum Posten."
+    ]
+   ]
+  },
+  {
+   "id": "finanzen",
+   "name": "Finanzen",
+   "bg": "#ddf5e6",
+   "ic": "#14935a",
+   "desc": "Belege, Rechnungen und Abos für beide Marken übersichtlich halten.",
+   "cols": [
+    [
+     "Eingang",
+     "Neue Belege und Rechnungen."
+    ],
+    [
+     "In Arbeit",
+     "Theo ordnet zu."
+    ],
+    [
+     "Prüfen",
+     "Bereit für deine Freigabe."
+    ],
+    [
+     "Erledigt",
+     "Bereit für den Steuerberater."
+    ]
+   ]
+  }
+ ],
+ "staff": [
+  {
+   "id": "clara",
+   "name": "Clara",
+   "role": "Assistentin",
+   "team": null,
+   "skin": "#f1c7a5",
+   "hair": "#6b3e26",
+   "hs": 2,
+   "bg": "#e8eeff",
+   "tools": [
+    "Firmenwissen"
+   ],
+   "skill": "assistenz/clara/SKILL.md"
+  },
+  {
+   "id": "finn",
+   "name": "Finn",
+   "role": "Leads finden",
+   "team": "akquise",
+   "skin": "#e7b48f",
+   "hair": "#2d1d14",
+   "hs": 0,
+   "bg": "#ffd8b8",
+   "tools": [
+    "Web",
+    "Lead-Listen"
+   ],
+   "skill": "akquise/finn/SKILL.md",
+   "next": {
+    "who": "nora",
+    "needsFile": true,
+    "title": "Brief-Entwürfe zu Finns neuen Leads",
+    "label": "Brief-Entwürfe für die besten Leads",
+    "task": "{VON} hat gerade neue Leads gefunden: {DATEIEN}. Lies die Liste und schreib nur für Betriebe, für die in deinem Ordner noch keine brief-<firma>.md liegt, für die bis zu 3 besten Leads (zuerst A, sonst B mit Kontakt) je einen Brief-Entwurf in der Tonalität der Marke. Leads ohne erreichbaren Kontakt überspringst du und sagst das kurz. Halte dich genau an das Dateiformat aus deiner SKILL.md (An:/Betreff: oder Postbrief an:)."
+   }
+  },
+  {
+   "id": "nora",
+   "name": "Nora",
+   "role": "Briefe & Mails",
+   "team": "akquise",
+   "skin": "#f3cfb3",
+   "hair": "#b5562c",
+   "hs": 1,
+   "bg": "#ffd8b8",
+   "tools": [
+    "Web",
+    "Tonalität"
+   ],
+   "skill": "akquise/nora/SKILL.md"
+  },
+  {
+   "id": "paul",
+   "name": "Paul",
+   "role": "Angebote",
+   "team": "akquise",
+   "skin": "#d39a70",
+   "hair": "#1c1c1c",
+   "hs": 3,
+   "bg": "#ffd8b8",
+   "tools": [
+    "Preislisten"
+   ],
+   "skill": "akquise/paul/SKILL.md"
+  },
+  {
+   "id": "max",
+   "name": "Max",
+   "role": "Website-Konzept",
+   "team": "projekte",
+   "skin": "#f0c39e",
+   "hair": "#4a3020",
+   "hs": 0,
+   "bg": "#cfd9ff",
+   "tools": [
+    "Web",
+    "Musterweb-Leistungen"
+   ],
+   "skill": "projekte/max/SKILL.md"
+  },
+  {
+   "id": "ida",
+   "name": "Ida",
+   "role": "Website-Check & SEO",
+   "team": "projekte",
+   "skin": "#8d5a3b",
+   "hair": "#1a120c",
+   "hs": 1,
+   "bg": "#cfd9ff",
+   "tools": [
+    "Web"
+   ],
+   "skill": "projekte/ida/SKILL.md"
+  },
+  {
+   "id": "sara",
+   "name": "Sara",
+   "role": "Musterbuch-Einrichtung & Support",
+   "team": "projekte",
+   "skin": "#f3d0b0",
+   "hair": "#a0522d",
+   "hs": 2,
+   "bg": "#cfd9ff",
+   "tools": [
+    "Musterbuch-Wissen"
+   ],
+   "skill": "projekte/sara/SKILL.md"
+  },
+  {
+   "id": "lea",
+   "name": "Lea",
+   "role": "Ideen finden",
+   "team": "content",
+   "skin": "#f6d2b8",
+   "hair": "#e0b35a",
+   "hs": 1,
+   "bg": "#ffd0e1",
+   "tools": [
+    "Web"
+   ],
+   "skill": "content/lea/SKILL.md"
+  },
+  {
+   "id": "mia",
+   "name": "Mia",
+   "role": "Skripte",
+   "team": "content",
+   "skin": "#e9b796",
+   "hair": "#3a2418",
+   "hs": 2,
+   "bg": "#ffd0e1",
+   "tools": [
+    "Tonalität"
+   ],
+   "skill": "content/mia/SKILL.md"
+  },
+  {
+   "id": "sophie",
+   "name": "Sophie",
+   "role": "Social-Media-Planung",
+   "team": "content",
+   "skin": "#f1c7a5",
+   "hair": "#8a5a32",
+   "hs": 2,
+   "bg": "#ffd0e1",
+   "tools": [
+    "Tonalität"
+   ],
+   "skill": "content/sophie/SKILL.md"
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "role": "Brandforge: Post-Ideen & Bilder",
+   "team": "content",
+   "skin": "#e0a77e",
+   "hair": "#2b2b2b",
+   "hs": 0,
+   "bg": "#ffd0e1",
+   "tools": [
+    "Brandforge",
+    "Postiz"
+   ],
+   "skill": "content/bruno/SKILL.md",
+   "bf": true
+  },
+  {
+   "id": "theo",
+   "name": "Theo",
+   "role": "Buchhaltung",
+   "team": "finanzen",
+   "skin": "#e3ae88",
+   "hair": "#5b5b5b",
+   "hs": 3,
+   "bg": "#c6ecd5",
+   "tools": [
+    "Belege"
+   ],
+   "skill": "finanzen/theo/SKILL.md"
+  }
+ ]
+}

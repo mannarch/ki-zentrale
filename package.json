@@ -1,0 +1,16 @@
+{
+  "name": "ki-zentrale",
+  "version": "1.3.0",
+  "license": "MIT",
+  "private": true,
+  "description": "KI-Zentrale: KI-Mitarbeiter mit Claude Code und SKILL.md",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "imapflow": "1.0.191",
+    "mailparser": "3.7.4",
+    "nodemailer": "6.9.16"
+  }
+}

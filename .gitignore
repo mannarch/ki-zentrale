@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.env
+!.env.example
+data/*
+!data/.keep
+arbeit/*
+!arbeit/.keep
+leads/
+zentrale.log
+*.tgz
+*.zip
