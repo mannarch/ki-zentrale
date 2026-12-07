@@ -8,6 +8,12 @@ Entscheidungen kommen als „Rückfragen“ zu dir.
 Alle Firmen, Marken, Personen und Preise in diesem Repository sind **Beispieldaten** (Musterbuch, Musterweb,
 Erika Mustermann). Ersetze sie durch deine eigenen.
 
+![Heute: Morgen-Briefing, Ziele und Rückfragen](docs/heute.png)
+
+| KI-Teams | Kanban je Bereich | Rückfragen zum Freigeben |
+|---|---|---|
+| ![KI-Teams](docs/team.png) | ![Akquise-Board](docs/akquise.png) | ![Rückfragen](docs/rueckfragen.png) |
+
 ## Funktionen
 - Teams mit Kanban-Spalten (Akquise, Kundenprojekte, Content & Social, Finanzen) und 11 Beispiel-Mitarbeitern
 - Mehrere Marken pro Zentrale (`team.json` → `brands`), Marke pro Auftrag wählbar
